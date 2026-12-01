@@ -1,10 +1,10 @@
-[2026-12-01T13:42:08.368995+00:00] build started: Cutest Dog Picture Showdown entry
-[2026-12-01T13:42:08.369084+00:00] python 3.12.3
-[2026-12-01T13:42:08.369128+00:00] reference photo found: reference-gaoxing.jpg (663582 bytes)
-[2026-12-01T13:42:08.369155+00:00] AI-generated image found: ai-cute-dog.jpg (905288 bytes)
-[2026-12-01T13:42:08.459470+00:00] loaded AI image: 1376x1824 RGB
-[2026-12-01T13:42:08.508171+00:00] polish: autocontrast + contrast 1.05
-[2026-12-01T13:42:08.545873+00:00] polish: colour 1.08
-[2026-12-01T13:42:08.623473+00:00] polish: sharpness 1.15
-[2026-12-01T13:42:08.637496+00:00] entry image written: entry.jpg (780529 bytes, 1376x1824)
-[2026-12-01T13:42:08.637521+00:00] build finished OK
+[2026-12-01T13:51:11.986953+00:00] build started: Cutest Dog Picture Showdown entry
+[2026-12-01T13:51:11.987027+00:00] python 3.12.3
+[2026-12-01T13:51:11.987070+00:00] reference photo found: reference-gaoxing.jpg (2537233 bytes)
+[2026-12-01T13:51:11.987096+00:00] AI-generated image found: ai-cute-dog.jpg (320225 bytes)
+[2026-12-01T13:51:12.072201+00:00] loaded AI image: 1376x1824 RGB
+[2026-12-01T13:51:12.122831+00:00] polish: autocontrast + contrast 1.05
+[2026-12-01T13:51:12.182504+00:00] polish: colour 1.08
+[2026-12-01T13:51:12.286964+00:00] polish: sharpness 1.15
+[2026-12-01T13:51:12.301812+00:00] entry image written: entry.jpg (268822 bytes, 1376x1824)
+[2026-12-01T13:51:12.301861+00:00] build finished OK

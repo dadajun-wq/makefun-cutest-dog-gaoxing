@@ -5,8 +5,10 @@ Pipeline:
   1. Reference photo: assets/reference-gaoxing.jpg — a photo of Gaoxing,
      the user's fluffy white dog, sitting in sunny grass.
   2. AI generation: the reference was used as the identity reference for an
-     AI image model with the prompt "same fluffy white dog, big bright eyes,
-     happy smile, tongue out, sunny grass, pink flowers, cute healing style".
+     AI image model with the prompt "same fluffy white-grey dog, chin resting
+     on the floor, two big dark eyes looking at the camera, soft bright light,
+     fluffy white fur, cinematic composition, clean premium look,
+     heartwarming and cute".
      Output saved as assets/ai-cute-dog.jpg.
   3. This script (main.py) does the final, reproducible polish pass:
      autocontrast, gentle colour boost, light sharpening, then writes the
