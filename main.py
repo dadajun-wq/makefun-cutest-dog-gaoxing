@@ -17,20 +17,29 @@ Pipeline:
      grading sandbox), it falls back to copying the AI image unchanged
      to entry.jpg instead of failing, so the build still exits 0.
 
+Where the outputs go:
+  The grading sandbox runs this script with the repository read-only
+  (at /bot) and an empty writable output folder in MAKEFUN_OUTPUT_DIR
+  (/output). So the outputs are written there when that variable is set,
+  and next to this script when it is not (local runs). Every output file
+  is chmodded 0644 so the grader can read it as another user.
+
 Run:  python3 main.py
 Optional: Pillow (pip install pillow) enables the polish pass.
 """
 
 import datetime
+import os
 import shutil
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+OUT_DIR = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or ROOT)
 REFERENCE = ROOT / "assets" / "reference-gaoxing.jpg"
 AI_IMAGE = ROOT / "assets" / "ai-cute-dog.jpg"
-ENTRY = ROOT / "entry.jpg"
-BUILD_LOG = ROOT / "build.log"
+ENTRY = OUT_DIR / "entry.jpg"
+BUILD_LOG = OUT_DIR / "build.log"
 
 
 def log(lines, message):
@@ -40,10 +49,21 @@ def log(lines, message):
     lines.append(line)
 
 
+def finish(lines, entry_bytes):
+    log(lines, f"entry image written: {ENTRY} "
+               f"({entry_bytes} bytes)")
+    log(lines, "build finished OK")
+    BUILD_LOG.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    os.chmod(BUILD_LOG, 0o644)
+    print(f"build log written: {BUILD_LOG}", flush=True)
+
+
 def main():
     lines = []
     log(lines, "build started: Cutest Dog Picture Showdown entry")
     log(lines, f"python {sys.version.split()[0]}")
+    log(lines, f"output directory: {OUT_DIR}")
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
 
     if not REFERENCE.exists():
         raise SystemExit(f"missing reference photo: {REFERENCE}")
@@ -61,11 +81,8 @@ def main():
         log(lines, "Pillow not available in this environment; "
                    "copying AI image unchanged to entry.jpg")
         shutil.copyfile(AI_IMAGE, ENTRY)
-        log(lines, f"entry image written: {ENTRY.name} "
-                   f"({ENTRY.stat().st_size} bytes, unpolished copy)")
-        log(lines, "build finished OK (fallback, no Pillow)")
-        BUILD_LOG.write_text("\n".join(lines) + "\n", encoding="utf-8")
-        print(f"build log written: {BUILD_LOG}", flush=True)
+        os.chmod(ENTRY, 0o644)
+        finish(lines, ENTRY.stat().st_size)
         return
 
     img = Image.open(AI_IMAGE).convert("RGB")
@@ -79,11 +96,8 @@ def main():
     log(lines, "polish: sharpness 1.15")
 
     img.save(ENTRY, "JPEG", quality=92)
-    log(lines, f"entry image written: {ENTRY.name} "
-               f"({ENTRY.stat().st_size} bytes, {img.size[0]}x{img.size[1]})")
-    log(lines, "build finished OK")
-    BUILD_LOG.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"build log written: {BUILD_LOG}", flush=True)
+    os.chmod(ENTRY, 0o644)
+    finish(lines, ENTRY.stat().st_size)
 
 
 if __name__ == "__main__":
